@@ -1,37 +1,29 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
+ * MiniApp — TaskWidget Remote
+ * This app acts as a Module Federation Remote.
+ * Its main entry point is just a wrapper; the real value
+ * is the TaskWidget exposed via metro.config.js.
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+  Text,
+} from 'react-native';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
+    <View style={[styles.container, isDarkMode && styles.dark]}>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text style={styles.text}>MiniApp — Module Federation Remote</Text>
+      <Text style={styles.sub}>
+        TaskWidget is exposed via: miniapp/TaskWidget
+      </Text>
     </View>
   );
 }
@@ -39,6 +31,25 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#e0f7fa',
+  },
+  dark: {
+    backgroundColor: '#004d40',
+  },
+  text: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#006064',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  sub: {
+    fontSize: 14,
+    color: '#00838f',
+    textAlign: 'center',
+    paddingHorizontal: 20,
   },
 });
 
